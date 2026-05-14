@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e"/>
+      <stop offset="100%" style="stop-color:#16213e"/>
+    </linearGradient>
+    <linearGradient id="btn" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea"/>
+      <stop offset="100%" style="stop-color:#764ba2"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="400" height="500" fill="url(#bg)"/>
+  
+  <!-- App Container -->
+  <rect x="30" y="30" width="340" height="440" rx="24" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)"/>
+  
+  <!-- Title -->
+  <text x="200" y="75" fill="white" font-family="Segoe UI" font-size="22" text-anchor="middle" font-weight="bold">= ^ifre Olu_turucu</text>
+  
+  <!-- Password Display -->
+  <rect x="50" y="100" width="300" height="60" rx="12" fill="rgba(0,0,0,0.3)"/>
+  <text x="70" y="138" fill="#4ade80" font-family="Courier New" font-size="16" filter="url(#glow)">X7@kP2#mN9$vL4</text>
+  <rect x="295" y="115" width="40" height="30" rx="8" fill="url(#btn)"/>
+  <text x="315" y="135" fill="white" font-family="Segoe UI" font-size="14" text-anchor="middle">=�</text>
+  
+  <!-- Strength Bar -->
+  <text x="310" y="185" fill="rgba(255,255,255,0.6)" font-family="Segoe UI" font-size="11" text-anchor="end">G��: G��l�</text>
+  <rect x="50" y="195" width="300" height="6" rx="3" fill="rgba(255,255,255,0.1)"/>
+  <rect x="50" y="195" width="300" height="6" rx="3" fill="#4ade80"/>
+  
+  <!-- Options -->
+  <g transform="translate(50, 220)">
+    <!-- Length -->
+    <text x="0" y="20" fill="rgba(255,255,255,0.8)" font-family="Segoe UI" font-size="13">Uzunluk</text>
+    <rect x="200" y="5" width="70" height="6" rx="3" fill="rgba(255,255,255,0.1)"/>
+    <circle cx="250" cy="8" r="8" fill="url(#btn)"/>
+    <text x="285" y="20" fill="#4ade80" font-family="Segoe UI" font-size="14" font-weight="bold">16</text>
+    <line x1="0" y1="40" x2="300" y2="40" stroke="rgba(255,255,255,0.1)"/>
+    
+    <!-- Uppercase -->
+    <text x="0" y="65" fill="rgba(255,255,255,0.8)" font-family="Segoe UI" font-size="13">B�y�k harfler (A-Z)</text>
+    <rect x="260" y="50" width="40" height="22" rx="11" fill="url(#btn)"/>
+    <circle cx="289" cy="61" r="9" fill="white"/>
+    <line x1="0" y1="85" x2="300" y2="85" stroke="rgba(255,255,255,0.1)"/>
+    
+    <!-- Lowercase -->
+    <text x="0" y="110" fill="rgba(255,255,255,0.8)" font-family="Segoe UI" font-size="13">K���k harfler (a-z)</text>
+    <rect x="260" y="95" width="40" height="22" rx="11" fill="url(#btn)"/>
+    <circle cx="289" cy="106" r="9" fill="white"/>
+    <line x1="0" y1="130" x2="300" y2="130" stroke="rgba(255,255,255,0.1)"/>
+    
+    <!-- Numbers -->
+    <text x="0" y="155" fill="rgba(255,255,255,0.8)" font-family="Segoe UI" font-size="13">Rakamlar (0-9)</text>
+    <rect x="260" y="140" width="40" height="22" rx="11" fill="url(#btn)"/>
+    <circle cx="289" cy="151" r="9" fill="white"/>
+    <line x1="0" y1="175" x2="300" y2="175" stroke="rgba(255,255,255,0.1)"/>
+    
+    <!-- Symbols -->
+    <text x="0" y="200" fill="rgba(255,255,255,0.8)" font-family="Segoe UI" font-size="13">Semboller (!@#$%)</text>
+    <rect x="260" y="185" width="40" height="22" rx="11" fill="url(#btn)"/>
+    <circle cx="289" cy="196" r="9" fill="white"/>
+  </g>
+  
+  <!-- Generate Button -->
+  <rect x="50" y="420" width="300" height="50" rx="12" fill="url(#btn)"/>
+  <text x="200" y="452" fill="white" font-family="Segoe UI" font-size="14" text-anchor="middle" font-weight="bold">= Yeni ^ifre Olu_tur</text>
+  
+  <!-- Footer -->
+  <text x="200" y="490" fill="rgba(255,255,255,0.5)" font-family="Segoe UI" font-size="11" text-anchor="middle">Ahmet Eray Alkan</text>
+</svg>

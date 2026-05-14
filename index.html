@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Şifre Oluşturucu | Ahmet Eray Alkan</title>
+    <meta name="author" content="Ahmet Eray Alkan">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .app {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 40px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+
+        .password-display {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .password-text {
+            flex: 1;
+            color: #4ade80;
+            font-family: 'Courier New', monospace;
+            font-size: 1.3rem;
+            word-break: break-all;
+            letter-spacing: 2px;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .copy-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .copy-btn.copied {
+            background: #4ade80;
+        }
+
+        .strength-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .strength-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            width: 0%;
+        }
+
+        .strength-weak { width: 25%; background: #ef4444; }
+        .strength-fair { width: 50%; background: #f59e0b; }
+        .strength-good { width: 75%; background: #3b82f6; }
+        .strength-strong { width: 100%; background: #4ade80; }
+
+        .strength-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+            text-align: right;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            margin-bottom: 25px;
+        }
+
+        .option-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .option-group:last-child {
+            border-bottom: none;
+        }
+
+        .option-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+        }
+
+        .length-display {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .length-value {
+            color: #4ade80;
+            font-size: 1.2rem;
+            font-weight: bold;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        input[type="range"] {
+            width: 150px;
+            height: 6px;
+            -webkit-appearance: none;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        .toggle {
+            width: 50px;
+            height: 26px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 13px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .toggle::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s;
+        }
+
+        .toggle.active::after {
+            transform: translateX(24px);
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .footer {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 25px;
+            font-size: 0.85rem;
+        }
+
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #4ade80;
+            color: #1a1a2e;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="app">
+            <h1>🔐 Şifre Oluşturucu</h1>
+
+            <div class="password-display">
+                <span class="password-text" id="password">Oluştur'a tıklayın</span>
+                <button class="copy-btn" id="copyBtn" onclick="copyPassword()">📋</button>
+            </div>
+
+            <div class="strength-label">Güç: <span id="strengthText">-</span></div>
+            <div class="strength-bar">
+                <div class="strength-fill" id="strengthFill"></div>
+            </div>
+
+            <div class="options">
+                <div class="option-group">
+                    <span class="option-label">Uzunluk</span>
+                    <div class="length-display">
+                        <input type="range" id="length" min="6" max="32" value="16" oninput="updateLength()">
+                        <span class="length-value" id="lengthValue">16</span>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <span class="option-label">Büyük harfler (A-Z)</span>
+                    <div class="toggle active" id="uppercase" onclick="toggleOption(this)"></div>
+                </div>
+
+                <div class="option-group">
+                    <span class="option-label">Küçük harfler (a-z)</span>
+                    <div class="toggle active" id="lowercase" onclick="toggleOption(this)"></div>
+                </div>
+
+                <div class="option-group">
+                    <span class="option-label">Rakamlar (0-9)</span>
+                    <div class="toggle active" id="numbers" onclick="toggleOption(this)"></div>
+                </div>
+
+                <div class="option-group">
+                    <span class="option-label">Semboller (!@#$%)</span>
+                    <div class="toggle active" id="symbols" onclick="toggleOption(this)"></div>
+                </div>
+            </div>
+
+            <button class="generate-btn" onclick="generatePassword()">🔄 Yeni Şifre Oluştur</button>
+
+            <div class="footer">
+                Geliştirici: <a href="https://github.com/ahmeterayalkan" target="_blank">Ahmet Eray Alkan</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">✓ Kopyalandı!</div>
+
+    <script>
+        const chars = {
+            uppercase: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+            lowercase: 'abcdefghijklmnopqrstuvwxyz',
+            numbers: '0123456789',
+            symbols: '!@#$%^&*()_+-=[]{}|;:,.<>?'
+        };
+
+        function toggleOption(el) {
+            el.classList.toggle('active');
+        }
+
+        function updateLength() {
+            document.getElementById('lengthValue').textContent = document.getElementById('length').value;
+        }
+
+        function generatePassword() {
+            let charset = '';
+            
+            if (document.getElementById('uppercase').classList.contains('active')) charset += chars.uppercase;
+            if (document.getElementById('lowercase').classList.contains('active')) charset += chars.lowercase;
+            if (document.getElementById('numbers').classList.contains('active')) charset += chars.numbers;
+            if (document.getElementById('symbols').classList.contains('active')) charset += chars.symbols;
+
+            if (!charset) {
+                alert('En az bir seçenek seçin!');
+                return;
+            }
+
+            const length = parseInt(document.getElementById('length').value);
+            let password = '';
+
+            for (let i = 0; i < length; i++) {
+                password += charset.charAt(Math.floor(Math.random() * charset.length));
+            }
+
+            document.getElementById('password').textContent = password;
+            updateStrength(password);
+        }
+
+        function updateStrength(password) {
+            let score = 0;
+            const strengthFill = document.getElementById('strengthFill');
+            const strengthText = document.getElementById('strengthText');
+
+            if (password.length >= 8) score++;
+            if (password.length >= 12) score++;
+            if (/[A-Z]/.test(password)) score++;
+            if (/[a-z]/.test(password)) score++;
+            if (/[0-9]/.test(password)) score++;
+            if (/[^A-Za-z0-9]/.test(password)) score++;
+
+            strengthFill.className = 'strength-fill';
+
+            if (score <= 2) {
+                strengthFill.classList.add('strength-weak');
+                strengthText.textContent = 'Zayıf';
+            } else if (score <= 3) {
+                strengthFill.classList.add('strength-fair');
+                strengthText.textContent = 'Orta';
+            } else if (score <= 5) {
+                strengthFill.classList.add('strength-good');
+                strengthText.textContent = 'İyi';
+            } else {
+                strengthFill.classList.add('strength-strong');
+                strengthText.textContent = 'Güçlü';
+            }
+        }
+
+        function copyPassword() {
+            const password = document.getElementById('password').textContent;
+            if (password === "Oluştur'a tıklayın") return;
+
+            navigator.clipboard.writeText(password).then(() => {
+                const copyBtn = document.getElementById('copyBtn');
+                copyBtn.classList.add('copied');
+                copyBtn.textContent = '✓';
+                
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+
+                setTimeout(() => {
+                    copyBtn.classList.remove('copied');
+                    copyBtn.textContent = '📋';
+                    toast.classList.remove('show');
+                }, 2000);
+            });
+        }
+
+        generatePassword();
+    </script>
+</body>
+</html>
